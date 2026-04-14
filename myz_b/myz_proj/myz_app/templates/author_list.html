@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Авторы{% endblock %}
+
+{% block content %}
+<h1>Список авторов</h1>
+<ul>
+    {% for author in authors %}
+        <li><a href="{% url 'author_detail' author.id %}">{{ author.name }}</a></li>
+    {% empty %}
+        <li>Авторов пока нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}

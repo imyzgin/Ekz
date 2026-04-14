@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Книги жанра {{ genre.name }}{% endblock %}
+
+{% block content %}
+<h1>Книги жанра: {{ genre.name }}</h1>
+
+{% if books %}
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }} - {{ book.author.name }} ({{ book.year }})</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>В этом жанре пока нет книг</p>
+{% endif %}
+
+<p><a href="{% url 'genre_list' %}">← Назад к списку жанров</a></p>
+{% endblock %}

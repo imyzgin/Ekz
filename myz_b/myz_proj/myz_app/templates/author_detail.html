@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ author.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ author.name }}</h1>
+
+<p><strong>Дата рождения:</strong> {{ author.birth_date }}</p>
+{% if author.death_date %}
+    <p><strong>Дата смерти:</strong> {{ author.death_date }}</p>
+{% endif %}
+
+<h2>Книги автора:</h2>
+<ul>
+    {% for book in books %}
+        <li>
+            {{ book.title }} ({{ book.year }})
+            <br>
+            <small>Жанры: 
+                {% for genre in book.genres.all %}
+                    {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </small>
+        </li>
+    {% empty %}
+        <li>У автора пока нет книг</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'author_list' %}">← Назад к списку авторов</a></p>
+{% endblock %}

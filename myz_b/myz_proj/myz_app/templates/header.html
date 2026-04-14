@@ -1,0 +1,14 @@
+<header>
+    <nav>
+        <a href="{% url 'book_list' %}">Общий список книг</a> |
+        <a href="{% url 'author_list' %}">Список авторов</a> |
+        <a href="{% url 'genre_list' %}">Список жанров</a>
+    </nav>
+</header>
+
+<style>
+    header a {
+        text-decoration: none;
+        color: blue;
+    }
+</style>

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Жанры книг{% endblock %}
+
+{% block content %}
+<h1>Список жанров</h1>
+<ul>
+    {% for genre in genres %}
+        <li><a href="{% url 'genre_books' genre.id %}">{{ genre.name }}</a></li>
+    {% empty %}
+        <li>Жанров пока нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}
